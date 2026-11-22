@@ -1,6 +1,6 @@
 # Deployment & System Design — Portal Framework on AWS
 
-The operational view of the multi-tenant portal platform: how it runs, deploys and scales on AWS. Pairs with the platform architecture doc (logical design). mukeshvats is tenant #1.
+The operational view of the multi-tenant portal platform: how it runs, deploys and scales on AWS. Pairs with the platform architecture doc (logical design). bluemango is tenant #1.
 
 ## 1. Overview & scope
 

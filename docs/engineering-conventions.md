@@ -49,7 +49,7 @@ The casing is decided per context — not personal taste. This table is the sour
 | Files & folders | kebab-case | `service-grid.tsx`, `payment-port.ts` |
 | DB tables & columns | snake_case | `tenant_id`, `booking_status` |
 | API / JSON fields | camelCase | `{ "tenantId": "..." }` |
-| Identifiers (block types, module keys, tenant slugs) | kebab-case | `service-grid`, `mukeshvats` |
+| Identifiers (block types, module keys, tenant slugs) | kebab-case | `service-grid`, `bluemango` |
 | Booleans | `is`/`has`/`can` prefix | `isEnabled`, `hasAccess` |
 | Branches | kebab-case with type prefix | `feat/booking-flow` |
 

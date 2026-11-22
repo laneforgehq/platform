@@ -1,5 +1,5 @@
 {
-  "name": "@laneforge/mukeshvats",
+  "name": "@laneforge/bluemango",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -14,7 +14,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "lint": "echo \"[@laneforge/mukeshvats] lint placeholder — real config lands in #3\"",
-    "test": "echo \"[@laneforge/mukeshvats] test placeholder — real config lands in #3\""
+    "lint": "echo \"[@laneforge/bluemango] lint placeholder — real config lands in #3\"",
+    "test": "echo \"[@laneforge/bluemango] test placeholder — real config lands in #3\""
   }
 }

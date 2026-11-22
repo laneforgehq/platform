@@ -1,10 +1,10 @@
 # Platform Architecture — Multi-Tenant Portal Framework
 
-A reusable platform for standing up SEO/AEO-friendly web + app portals for small-business customers, composed spec-first from shared components and built by AI agents. **mukeshvats.com is tenant #1.**
+A reusable platform for standing up SEO/AEO-friendly web + app portals for small-business customers, composed spec-first from shared components and built by AI agents. **bluemango.com is tenant #1.**
 
 ## 1. Overview & principles
 
-The goal is one platform that stands up a SEO/AEO-friendly web + app portal for a new small-business customer mostly by **configuration**, not by a fresh build each time. Each customer is a **tenant**; `mukeshvats.com` is tenant #1 and the reference implementation.
+The goal is one platform that stands up a SEO/AEO-friendly web + app portal for a new small-business customer mostly by **configuration**, not by a fresh build each time. Each customer is a **tenant**; `bluemango.com` is tenant #1 and the reference implementation.
 
 Guiding principles:
 
@@ -90,7 +90,7 @@ flowchart LR
 - **Postgres (single DB)** — relational tables for transactional data (integrity where money changes hands) + `JSONB` columns for flexible page/block config. One engine, both shapes, one ops story.
 - **Next.js (App Router)** — the SSR/SSG renderer for the public plane and the shell for the authenticated app; React Server Components keep pages light.
 - **State** — React Query for server state, Zustand/Context for UI state on the app plane.
-- **Design system** — one tokens source (colour, type, spacing, radius) → CSS variables / Tailwind theme, themed per tenant. The block library consumes tokens, so "pixel-perfect" and "reusable" stop fighting: same components, per-tenant skin. The mukeshvats orange system is the first theme.
+- **Design system** — one tokens source (colour, type, spacing, radius) → CSS variables / Tailwind theme, themed per tenant. The block library consumes tokens, so "pixel-perfect" and "reusable" stop fighting: same components, per-tenant skin. The bluemango orange system is the first theme.
 - **Typed contracts everywhere** — generated types from Payload flow into blocks and adapters, which is what makes the codebase safe for agents to extend.
 
 ## 6. Pluggable capabilities: integrations & AI
@@ -113,7 +113,7 @@ Everything external is a **port (internal interface) + adapters (implementations
 - **Tenant isolation at the database**, not just in app code: Postgres RLS so a query can only ever see its tenant's rows (§3). App-layer scoping on top, defence in depth.
 - **Per-tenant RBAC** via Payload access control — roles and field/collection/document-level rules; a tenant admin manages only their own tenant.
 - **Secrets in a vault** (integration credentials, API keys), referenced by the tenant record, never stored in config rows or committed.
-- **Auth:** OTP (email/phone), no passwords; a session cookie on the parent domain so it carries across `mukeshvats.com` ↔ `app.mukeshvats.com`; `HttpOnly` / `Secure` / `SameSite`.
+- **Auth:** OTP (email/phone), no passwords; a session cookie on the parent domain so it carries across `bluemango.com` ↔ `app.bluemango.com`; `HttpOnly` / `Secure` / `SameSite`.
 - **Payments stay out of PCI scope** — provider-hosted checkout means card data never touches the platform; you handle only tokens and webhooks.
 - **Standard platform hygiene:** rate limiting at the edge, input validation on every port, audit logging of admin and transactional actions, encrypted backups.
 
@@ -134,13 +134,13 @@ packages/
   core/       tenancy, auth/session, config loader, shared domain logic
   types/      generated + shared TypeScript types
 tenants/
-  mukeshvats/ tenant spec + seed config + theme (tenant #1)
+  bluemango/ tenant spec + seed config + theme (tenant #1)
 ```
 
 **Two spec levels** — this is what makes it agent-buildable:
 
 1. **Platform specs** extend the shared library: "add a `Testimonials` block", "add a Razorpay `PaymentPort` adapter". An agent implements against the existing conventions — props schema, the component, its SEO markup, tests — and it becomes available to all tenants.
-2. **Tenant specs** compose an existing library into a customer: brand/theme, pages (block lists), services, courses, enabled capabilities. An agent (or an onboarding flow) turns a brief into the tenant's seed config. mukeshvats is the worked example.
+2. **Tenant specs** compose an existing library into a customer: brand/theme, pages (block lists), services, courses, enabled capabilities. An agent (or an onboarding flow) turns a brief into the tenant's seed config. bluemango is the worked example.
 
 **What makes agents reliable here:** a tight, typed spec schema; one-block-per-folder with a required props contract and tests; conventions enforced by lint/CI; and generated types so a mistake fails at compile time. This is the natural next step for the existing Codex feature-request / bug-fix skills — add a "new-block" and "new-adapter" scaffold skill, and a "new-tenant-from-brief" skill.
 
@@ -149,7 +149,7 @@ tenants/
 | Phase | What | Outcome |
 | --- | --- | --- |
 | 0 | Monorepo skeleton, Payload + Postgres, tenancy core (domain→tenant, RLS), design tokens | Platform spine stands up |
-| 1 | Core block registry + renderer; build mukeshvats as tenant #1 (public site) | First SEO-native site live; proves config→SSR |
+| 1 | Core block registry + renderer; build bluemango as tenant #1 (public site) | First SEO-native site live; proves config→SSR |
 | 2 | App plane: dashboard, course player, in-app booking; shared auth/session | Tenant #1 full product |
 | 3 | Adapter layer: payments, WhatsApp; per-tenant secrets | Transactions + messaging |
 | 4 | AI capability: per-tenant RAG chatbot (`pgvector`) | AI features live |
