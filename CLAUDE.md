@@ -3,7 +3,7 @@
 Read automatically by Claude Code / agents working in this repo. This is the operating contract. Full rules: `docs/engineering-conventions.md`. Architecture: `docs/platform-architecture.md`. Deploy/infra: `docs/deployment-and-system-design.md`.
 
 ## What this is
-A multi-tenant platform ("software factory") for customer web + app portals: **one codebase, tenants as data** (not a repo per tenant). First tenant: `mukeshvats` (astrology/vastu). SEO/AEO-friendly via SSR/SSG.
+A multi-tenant platform ("software factory") for customer web + app portals: **one codebase, tenants as data** (not a repo per tenant). First tenant: `bluemango`. SEO/AEO-friendly via SSR/SSG.
 
 ## Toolchain (pinned — do not substitute)
 - **Runtime:** Node 22 LTS only. **No Bun / Deno runtime.**

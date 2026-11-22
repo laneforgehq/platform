@@ -1,0 +1,20 @@
+{
+  "name": "@laneforge/adapters",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "echo \"[@laneforge/adapters] lint placeholder — real config lands in #3\"",
+    "test": "echo \"[@laneforge/adapters] test placeholder — real config lands in #3\""
+  }
+}

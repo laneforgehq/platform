@@ -6,14 +6,14 @@ Stand up the LaneForge platform skeleton end-to-end: a working pnpm + Turborepo 
 **Done =** a crawlable tenant home page served from config, with lint / types / tests green in CI.
 
 ## Non-goals
-- No real mukeshvats content or visual design build (that's a later tenant-onboarding phase).
+- No real bluemango content or visual design build (that's a later tenant-onboarding phase).
 - No live integrations (WhatsApp / payments / Instagram / AI) — ports stubbed only.
 - No AWS deploy automation (separate infra track).
 
 ## Tickets (dependency-ordered — frontier first)
 
 ### 01 — Scaffold package workspaces  `[type:chore]`  (blocked by: none)
-Create the tree the workspace globs already point at: `apps/{web,app}`, `cms/payload`, `packages/{types,core,ui,blocks,adapters}`, `tenants/mukeshvats`. Each package gets `package.json` (name `@laneforge/<x>`, private), a `tsconfig.json` extending `../../tsconfig.base.json`, and a `src/index.ts` stub. Wire Turbo so the root scripts traverse every package.
+Create the tree the workspace globs already point at: `apps/{web,app}`, `cms/payload`, `packages/{types,core,ui,blocks,adapters}`, `tenants/bluemango`. Each package gets `package.json` (name `@laneforge/<x>`, private), a `tsconfig.json` extending `../../tsconfig.base.json`, and a `src/index.ts` stub. Wire Turbo so the root scripts traverse every package.
 **Acceptance:** `pnpm install && pnpm turbo run build lint typecheck test` exits 0; `turbo run build --dry` lists all packages in the graph.
 
 ### 02 — Quality gates & shared config  `[type:chore]`  (blocked by: 01)
