@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "docs": "Lint-only tsconfig: maps @laneforge/* aliases to package src entry points so eslint-import-resolver-typescript (and eslint-plugin-boundaries) can classify cross-package imports. Not used for compilation.",
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "noEmit": true,
+    "paths": {
+      "@laneforge/*": [
+        "packages/*/src/index.ts",
+        "apps/*/src/index.ts",
+        "cms/*/src/index.ts",
+        "tenants/*/src/index.ts"
+      ]
+    }
+  },
+  "include": ["apps", "cms", "packages", "tenants"]
+}
