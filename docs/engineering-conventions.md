@@ -16,6 +16,14 @@ This is the one rulebook for the monorepo, followed by every developer and every
 
 Guiding line: **a rule that isn't enforced by tooling is a wish, not a rule.** Anything in this doc that matters should have a lint rule or CI check behind it.
 
+**Pinned toolchain (one runtime — Node, everywhere):**
+
+- **Node 22 LTS** — the only runtime, in dev, CI and production containers. Pinned via `.nvmrc` and `engines`. No Bun or Deno runtime: all-in-one runtimes are avoided so Payload/Next native modules (sharp, pg, bcrypt) never surprise us in production.
+- **pnpm 12** via Corepack — package manager and workspace linker. Pinned exactly in `package.json` `packageManager`; run `corepack use pnpm@latest` to match. Never `npm` / `yarn` / `bun install` in this repo.
+- **Turborepo 2** — task orchestration and caching across the workspace (`turbo run <task>`).
+- **Vitest** — the test runner (not `bun test` / Jest), run under Node.
+- **TypeScript (strict)**, **ESLint**, **Prettier** — as detailed below.
+
 ## 2. Language & formatting
 
 - **TypeScript in `strict` mode** everywhere; no `any` (use `unknown` + narrowing); no non-null `!` assertions except with a justifying comment.
@@ -131,7 +139,7 @@ packages/blocks/service-grid/
 
 **Testing**
 
-- Every block and adapter ships with tests; files are `*.test.ts(x)` co-located with the unit.
+- Tests run on **Vitest** under Node 22. Every block and adapter ships with tests; files are `*.test.ts(x)` co-located with the unit.
 - Unit tests for logic, integration tests for adapters/DB, a few e2e tests for critical flows (booking, enrol, auth).
 - CI enforces a coverage floor; a PR that drops coverage below it fails.
 - Tests are deterministic — no real network, no time/randomness without control.
@@ -140,7 +148,7 @@ packages/blocks/service-grid/
 
 - Branches: `feat/*`, `fix/*`, `chore/*`, `refactor/*` (kebab-case).
 - **Conventional Commits** (`feat:`, `fix:`, `chore:` …) — drives changelogs and semver.
-- Every PR links its **Plane issue**, stays small and focused, and must pass CI (lint + types + tests) with one review before merge.
+- Every PR links its **GitHub issue** (GitHub Issues is the tracker for now; Plane deferred until multi-tenant volume justifies self-hosting), stays small and focused, and must pass CI (lint + types + tests) with one review before merge.
 - Squash-merge to keep `main` history clean.
 
 **Agent rules (non-negotiable)**
