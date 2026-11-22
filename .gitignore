@@ -1,0 +1,23 @@
+# deps / build
+node_modules/
+.turbo/
+dist/
+.next/
+out/
+build/
+coverage/
+
+# env
+.env
+.env.*
+!.env.example
+
+# logs / os
+*.log
+.DS_Store
+
+# stray lock artifact from skills CLI
+skills-lock.json.lock
+
+# agent scratch (to-tickets/implement-spec local notes)
+.scratch/
