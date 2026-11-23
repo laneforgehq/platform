@@ -8,7 +8,7 @@ export {
   type BlockSkipReason,
 } from './render';
 export { JsonLd, SCHEMA_ORG } from './json-ld';
-export { linkSchema, hrefSchema, type Link } from './link';
+export { linkSchema, hrefSchema, srcSchema, type Link } from './link';
 export {
   defineBlock,
   type BlockInstance,
@@ -26,3 +26,20 @@ export {
 } from './blocks/service-grid';
 export { Faq, faqBlock, faqSchema, type FaqProps } from './blocks/faq';
 export { Cta, ctaBlock, ctaSchema, type CtaProps } from './blocks/cta';
+export {
+  Testimonials,
+  testimonialsBlock,
+  testimonialsSchema,
+  type TestimonialsProps,
+} from './blocks/testimonials';
+export { Gallery, galleryBlock, gallerySchema, type GalleryProps } from './blocks/gallery';
+export {
+  Form,
+  formBlock,
+  formSchema,
+  FORM_ACTION_PATH,
+  FORM_FIELD_TYPES,
+  FIELD_NAME_PATTERN,
+  type FormProps,
+  type FormFieldType,
+} from './blocks/form';

@@ -6,7 +6,16 @@ import { renderBlock, renderBlocks } from './render';
 
 describe('registry', () => {
   it('registers all core block types (kebab-case per conventions §3)', () => {
-    expect(blockTypes.slice().sort()).toEqual(['cta', 'faq', 'hero', 'rich-text', 'service-grid']);
+    expect(blockTypes.slice().sort()).toEqual([
+      'cta',
+      'faq',
+      'form',
+      'gallery',
+      'hero',
+      'rich-text',
+      'service-grid',
+      'testimonials',
+    ]);
     for (const def of Object.values(blockRegistry)) {
       expect(def.schema).toBeDefined();
       expect(def.component).toBeDefined();

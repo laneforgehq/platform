@@ -22,3 +22,6 @@ skills-lock.json.lock
 
 # agent scratch (to-tickets/implement-spec local notes)
 .scratch/
+
+# agent git worktrees (isolated subagent checkouts)
+.claude/worktrees/

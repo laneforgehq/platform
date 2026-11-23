@@ -204,6 +204,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@laneforge/adapters':
+        specifier: workspace:*
+        version: link:../../packages/adapters
       '@laneforge/blocks':
         specifier: workspace:*
         version: link:../../packages/blocks
@@ -231,6 +234,9 @@ importers:
       server-only:
         specifier: ^0.0.1
         version: 0.0.1
+      zod:
+        specifier: ^3.24.1
+        version: 3.25.76
     devDependencies:
       '@laneforge/config':
         specifier: workspace:*
@@ -297,7 +303,11 @@ importers:
         specifier: ^7.0.3
         version: 7.0.3
 
-  packages/adapters: {}
+  packages/adapters:
+    devDependencies:
+      '@laneforge/config':
+        specifier: workspace:*
+        version: link:../config
 
   packages/blocks:
     dependencies:
