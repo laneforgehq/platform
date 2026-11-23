@@ -1,0 +1,22 @@
+# Local-dev Postgres for the platform (single DB, tenant-isolated via RLS in later work).
+# Not for production. Bring up with: docker compose up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: laneforge-postgres
+    environment:
+      POSTGRES_USER: laneforge
+      POSTGRES_PASSWORD: laneforge
+      POSTGRES_DB: laneforge
+    ports:
+      - '5432:5432'
+    volumes:
+      - laneforge-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U laneforge -d laneforge']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  laneforge-pgdata:

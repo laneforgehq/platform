@@ -3,4 +3,18 @@
 // here we add repo-root ignores for vendored, non-source trees.
 import base from '@laneforge/config/eslint';
 
-export default [{ ignores: ['.agents/**', '.claude/**'] }, ...base];
+export default [
+  {
+    ignores: [
+      '.agents/**',
+      '.claude/**',
+      // Next build output + Payload-generated files (route group, importMap, generated types).
+      '**/.next/**',
+      'cms/payload/src/app/(payload)/**',
+      'cms/payload/src/migrations/**',
+      '**/next-env.d.ts',
+      '**/payload-types.generated.ts',
+    ],
+  },
+  ...base,
+];
