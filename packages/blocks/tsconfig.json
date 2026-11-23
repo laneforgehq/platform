@@ -1,5 +1,5 @@
 {
-  "extends": "../../tsconfig.base.json",
+  "extends": "@laneforge/config/tsconfig/react",
   "compilerOptions": {
     "outDir": "dist",
     "rootDir": "src"

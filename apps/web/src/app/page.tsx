@@ -4,8 +4,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import { Hero } from '@/components/blocks/hero';
-import { ServiceGrid } from '@/components/blocks/service-grid';
+import { Hero, ServiceGrid } from '@laneforge/blocks';
+
 import { getCurrentTenant } from '@/lib/current-tenant';
 
 export const dynamic = 'force-dynamic';
@@ -46,7 +46,12 @@ export default async function HomePage() {
   return (
     <main>
       <Hero title={tenant.name} subtitle={`Welcome to ${tenant.name}.`} />
-      <ServiceGrid heading="What we offer" items={tenant.enabledModules} />
+      {tenant.enabledModules.length > 0 ? (
+        <ServiceGrid
+          heading="What we offer"
+          items={tenant.enabledModules.map((module) => ({ title: module }))}
+        />
+      ) : null}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml }} />
     </main>
   );
