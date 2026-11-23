@@ -11,7 +11,14 @@ const emptyTheme = {
 } as TenantManifest['theme'];
 
 function manifest(tenantId: string, domains: string[]): TenantManifest {
-  return { tenantId, domains, enabledModules: [], theme: emptyTheme, integrations: {} };
+  return {
+    tenantId,
+    name: tenantId,
+    domains,
+    enabledModules: [],
+    theme: emptyTheme,
+    integrations: {},
+  };
 }
 
 const manifests = [

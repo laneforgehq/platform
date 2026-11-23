@@ -21,6 +21,8 @@ export type ModuleKey = string;
 /** The full configuration for one tenant. */
 export interface TenantManifest {
   tenantId: TenantId;
+  /** Human-readable tenant/brand name, rendered as site content. */
+  name: string;
   /** Every hostname that maps to this tenant; domain→tenant resolution keys off these. */
   domains: Domain[];
   /** Feature modules enabled for this tenant. */
