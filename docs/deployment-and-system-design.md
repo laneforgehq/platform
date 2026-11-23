@@ -48,19 +48,19 @@ Everything inside the VPC is private except the ALB; the database is never publi
 
 ## 3. Runtime components
 
-| Concern | AWS service | Role |
-| --- | --- | --- |
-| DNS | Route 53 | Resolves every tenant domain to CloudFront |
-| CDN / edge | CloudFront + WAF | Caches SSG/ISR public pages per host+path; absorbs most reads; WAF filters abuse |
-| TLS / routing | ALB + ACM | Terminates TLS (certs per custom domain), routes to compute |
-| Compute | ECS Fargate | Runs the Next.js + Payload container; auto-scales on load |
-| Database | Aurora Serverless v2 (Postgres) | Config + transactional data in one DB; scales with load; `pgvector` for RAG |
-| Assets / uploads | S3 (+ CloudFront) | Media, tenant logos, course files |
-| Secrets | Secrets Manager | Per-tenant integration credentials and API keys |
-| Async work | SQS + Lambda / Fargate workers | Payment webhooks, content embedding, notifications |
-| Image registry | ECR | Built container images for deploys |
-| Observability | CloudWatch | Logs, metrics and alarms, tagged by `tenantId` |
-| CI/CD | CodePipeline / CodeBuild / CodeDeploy | Build, test, blue/green rollout |
+| Concern          | AWS service                           | Role                                                                             |
+| ---------------- | ------------------------------------- | -------------------------------------------------------------------------------- |
+| DNS              | Route 53                              | Resolves every tenant domain to CloudFront                                       |
+| CDN / edge       | CloudFront + WAF                      | Caches SSG/ISR public pages per host+path; absorbs most reads; WAF filters abuse |
+| TLS / routing    | ALB + ACM                             | Terminates TLS (certs per custom domain), routes to compute                      |
+| Compute          | ECS Fargate                           | Runs the Next.js + Payload container; auto-scales on load                        |
+| Database         | Aurora Serverless v2 (Postgres)       | Config + transactional data in one DB; scales with load; `pgvector` for RAG      |
+| Assets / uploads | S3 (+ CloudFront)                     | Media, tenant logos, course files                                                |
+| Secrets          | Secrets Manager                       | Per-tenant integration credentials and API keys                                  |
+| Async work       | SQS + Lambda / Fargate workers        | Payment webhooks, content embedding, notifications                               |
+| Image registry   | ECR                                   | Built container images for deploys                                               |
+| Observability    | CloudWatch                            | Logs, metrics and alarms, tagged by `tenantId`                                   |
+| CI/CD            | CodePipeline / CodeBuild / CodeDeploy | Build, test, blue/green rollout                                                  |
 
 ## 4. Request lifecycle & domain→tenant
 
@@ -103,7 +103,7 @@ sequenceDiagram
 
 ## 6. CI/CD & release model
 
-This is the answer to "won't a global deploy take everyone down?" — no. The deploy is zero-downtime, and the *release* of a feature is separate from the deploy.
+This is the answer to "won't a global deploy take everyone down?" — no. The deploy is zero-downtime, and the _release_ of a feature is separate from the deploy.
 
 ```mermaid
 flowchart LR

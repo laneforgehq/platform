@@ -39,19 +39,19 @@ Guiding line: **a rule that isn't enforced by tooling is a wish, not a rule.** A
 
 The casing is decided per context — not personal taste. This table is the source of truth.
 
-| Context | Convention | Example |
-| --- | --- | --- |
-| Variables, functions | camelCase | `tenantConfig`, `resolveTenant()` |
-| Types, interfaces, enums, classes | PascalCase | `TenantConfig`, `BookingStatus` |
-| React components | PascalCase | `ServiceGrid`, `CourseCatalogue` |
-| React hooks | camelCase, `use` prefix | `useTenant()` |
-| True constants / env vars | UPPER_SNAKE_CASE | `MAX_UPLOAD_MB`, `DATABASE_URL` |
-| Files & folders | kebab-case | `service-grid.tsx`, `payment-port.ts` |
-| DB tables & columns | snake_case | `tenant_id`, `booking_status` |
-| API / JSON fields | camelCase | `{ "tenantId": "..." }` |
-| Identifiers (block types, module keys, tenant slugs) | kebab-case | `service-grid`, `bluemango` |
-| Booleans | `is`/`has`/`can` prefix | `isEnabled`, `hasAccess` |
-| Branches | kebab-case with type prefix | `feat/booking-flow` |
+| Context                                              | Convention                  | Example                               |
+| ---------------------------------------------------- | --------------------------- | ------------------------------------- |
+| Variables, functions                                 | camelCase                   | `tenantConfig`, `resolveTenant()`     |
+| Types, interfaces, enums, classes                    | PascalCase                  | `TenantConfig`, `BookingStatus`       |
+| React components                                     | PascalCase                  | `ServiceGrid`, `CourseCatalogue`      |
+| React hooks                                          | camelCase, `use` prefix     | `useTenant()`                         |
+| True constants / env vars                            | UPPER_SNAKE_CASE            | `MAX_UPLOAD_MB`, `DATABASE_URL`       |
+| Files & folders                                      | kebab-case                  | `service-grid.tsx`, `payment-port.ts` |
+| DB tables & columns                                  | snake_case                  | `tenant_id`, `booking_status`         |
+| API / JSON fields                                    | camelCase                   | `{ "tenantId": "..." }`               |
+| Identifiers (block types, module keys, tenant slugs) | kebab-case                  | `service-grid`, `bluemango`           |
+| Booleans                                             | `is`/`has`/`can` prefix     | `isEnabled`, `hasAccess`              |
+| Branches                                             | kebab-case with type prefix | `feat/booking-flow`                   |
 
 **Where underscores are used — and only here:**
 
@@ -85,11 +85,11 @@ export type BookingStatus = (typeof BOOKING_STATUSES)[number];
 
 // allowed transitions (enforced by a guard, not convention)
 export const BOOKING_TRANSITIONS: Record<BookingStatus, BookingStatus[]> = {
-  pending:   ['confirmed', 'cancelled'],
+  pending: ['confirmed', 'cancelled'],
   confirmed: ['completed', 'cancelled', 'no_show'],
   completed: [],
   cancelled: [],
-  no_show:   [],
+  no_show: [],
 };
 ```
 

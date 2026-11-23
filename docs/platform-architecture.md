@@ -10,7 +10,7 @@ Guiding principles:
 
 - **Spec/config-first.** A customer's pages, menus, services and content are data composed from a library of fundamental components. Standing up or changing a customer is mostly editing config, not writing UI.
 - **Server-rendered.** The public surface is rendered on the server so it is fully crawlable — the one thing Sambuq's client-rendered Flutter canvas could not do. Config-driven and SEO-friendly are independent axes; we keep the first and fix the second by rendering config on the server.
-- **SOLID & reusable.** Fundamental blocks and integration adapters have single responsibilities and clean interfaces, so new features are *composed*, and new capabilities are *added once* and reused by every tenant.
+- **SOLID & reusable.** Fundamental blocks and integration adapters have single responsibilities and clean interfaces, so new features are _composed_, and new capabilities are _added once_ and reused by every tenant.
 - **Hybrid multi-tenancy.** One shared codebase and platform core; per-tenant config + theme; a thin custom-module escape hatch for the ~10% a customer genuinely needs bespoke.
 - **Agent-buildable.** The framework is defined tightly enough (typed schemas, conventions, tests) that AI agents can implement from a complete spec.
 
@@ -97,12 +97,12 @@ flowchart LR
 
 Everything external is a **port (internal interface) + adapters (implementations)**. The platform codes against the port; each integration is a swappable module; tenants enable the ones they need and supply their own credentials. New capability = new adapter, nothing else changes — the SOLID core of the whole thing.
 
-| Capability | Port | Example adapters | Notes |
-| --- | --- | --- | --- |
-| Messaging | `MessagingPort` | WhatsApp Cloud API, SMS, email | Templated, webhook-driven delivery/receipts |
-| Payments | `PaymentPort` | Razorpay, Stripe | **Provider-hosted checkout only** — platform never touches card data |
-| Social | `SocialPort` | Instagram Graph, YouTube | Publish/fetch per tenant |
-| AI | `AssistantPort` | OpenAI / Anthropic / Gemini | Per-tenant chatbot |
+| Capability | Port            | Example adapters               | Notes                                                                |
+| ---------- | --------------- | ------------------------------ | -------------------------------------------------------------------- |
+| Messaging  | `MessagingPort` | WhatsApp Cloud API, SMS, email | Templated, webhook-driven delivery/receipts                          |
+| Payments   | `PaymentPort`   | Razorpay, Stripe               | **Provider-hosted checkout only** — platform never touches card data |
+| Social     | `SocialPort`    | Instagram Graph, YouTube       | Publish/fetch per tenant                                             |
+| AI         | `AssistantPort` | OpenAI / Anthropic / Gemini    | Per-tenant chatbot                                                   |
 
 **AI as a first-class capability.** Each tenant can enable a **RAG chatbot grounded in its own content** — its services, courses, FAQs, articles are embedded into a vector store; the assistant answers only from that tenant's corpus. This reuses the RAG-as-MCP pattern already built on Atlas Vector Search; here the vector store can be Postgres `pgvector` (keeps it in the one DB) or a managed vector service.
 
@@ -146,14 +146,14 @@ tenants/
 
 ## 9. Roadmap & open decisions
 
-| Phase | What | Outcome |
-| --- | --- | --- |
-| 0 | Monorepo skeleton, Payload + Postgres, tenancy core (domain→tenant, RLS), design tokens | Platform spine stands up |
-| 1 | Core block registry + renderer; build bluemango as tenant #1 (public site) | First SEO-native site live; proves config→SSR |
-| 2 | App plane: dashboard, course player, in-app booking; shared auth/session | Tenant #1 full product |
-| 3 | Adapter layer: payments, WhatsApp; per-tenant secrets | Transactions + messaging |
-| 4 | AI capability: per-tenant RAG chatbot (`pgvector`) | AI features live |
-| 5 | Agent scaffolds (new-block, new-adapter, new-tenant-from-brief); onboard tenant #2 | Replication proven |
+| Phase | What                                                                                    | Outcome                                       |
+| ----- | --------------------------------------------------------------------------------------- | --------------------------------------------- |
+| 0     | Monorepo skeleton, Payload + Postgres, tenancy core (domain→tenant, RLS), design tokens | Platform spine stands up                      |
+| 1     | Core block registry + renderer; build bluemango as tenant #1 (public site)              | First SEO-native site live; proves config→SSR |
+| 2     | App plane: dashboard, course player, in-app booking; shared auth/session                | Tenant #1 full product                        |
+| 3     | Adapter layer: payments, WhatsApp; per-tenant secrets                                   | Transactions + messaging                      |
+| 4     | AI capability: per-tenant RAG chatbot (`pgvector`)                                      | AI features live                              |
+| 5     | Agent scaffolds (new-block, new-adapter, new-tenant-from-brief); onboard tenant #2      | Replication proven                            |
 
 **Open decisions:**
 

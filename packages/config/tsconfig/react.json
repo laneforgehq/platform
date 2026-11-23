@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "docs": "@laneforge/config preset for React/JSX packages (ui, blocks, apps). Consumers still set their own outDir/rootDir/include (path options resolve relative to the declaring file).",
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx"
+  }
+}

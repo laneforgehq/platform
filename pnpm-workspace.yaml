@@ -1,5 +1,10 @@
 packages:
-  - "apps/*"
-  - "cms/*"
-  - "packages/*"
-  - "tenants/*"
+  - 'apps/*'
+  - 'cms/*'
+  - 'packages/*'
+  - 'tenants/*'
+
+# Allow these dependencies to run install scripts (pnpm 12 blocks all by default).
+# esbuild (via Vitest) runs a postinstall to place its platform binary.
+allowBuilds:
+  esbuild: true
