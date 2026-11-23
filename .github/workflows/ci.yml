@@ -13,6 +13,21 @@ jobs:
   verify:
     name: lint · types · tests
     runs-on: ubuntu-latest
+    # Postgres for the RLS / tenant-isolation integration tests (@laneforge/core).
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: laneforge
+          POSTGRES_PASSWORD: laneforge
+          POSTGRES_DB: laneforge
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U laneforge -d laneforge"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -41,3 +56,5 @@ jobs:
 
       - name: Test
         run: pnpm test
+        env:
+          DATABASE_URL: postgres://laneforge:laneforge@localhost:5432/laneforge

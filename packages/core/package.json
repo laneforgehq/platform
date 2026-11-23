@@ -14,9 +14,15 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run"
   },
   "dependencies": {
-    "@laneforge/types": "workspace:*"
+    "@laneforge/types": "workspace:*",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@laneforge/config": "workspace:*",
+    "@types/node": "^22.10.0",
+    "@types/pg": "^8.11.10"
   }
 }
