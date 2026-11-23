@@ -6,3 +6,9 @@ export * from './statuses';
 export * from './theme';
 export * from './integrations';
 export * from './tenant-manifest';
+
+// Payload-generated collection types (Tenant, User, Config, …). Produced by
+// `pnpm --filter @laneforge/payload generate:types`; do not edit by hand.
+// Namespaced to avoid colliding generic names (Config/User/Auth) with hand-authored
+// contracts: consume as `import { Payload } from '@laneforge/types'` → `Payload.Tenant`.
+export * as Payload from './payload-types.generated';

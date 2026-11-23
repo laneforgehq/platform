@@ -11,3 +11,10 @@ pnpm-lock.yaml
 # vendored skill trees — not our source
 .agents/
 .claude/
+
+# Payload-generated files (managed by Payload, not hand-edited)
+cms/payload/src/app/(payload)/
+cms/payload/src/migrations/
+**/payload-types.generated.ts
+**/importMap.js
+**/next-env.d.ts

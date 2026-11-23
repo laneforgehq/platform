@@ -8,3 +8,4 @@ packages:
 # esbuild (via Vitest) runs a postinstall to place its platform binary.
 allowBuilds:
   esbuild: true
+  sharp: true
