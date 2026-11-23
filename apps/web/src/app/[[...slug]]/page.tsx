@@ -7,21 +7,16 @@ import { renderBlocks } from '@laneforge/blocks';
 
 import { getCurrentTenant } from '@/lib/current-tenant';
 import { loadPage } from '@/lib/page-source';
+import { publicOrigin } from '@/lib/site-url';
 
-// Tenant is resolved per request from the host; on-demand revalidation + ISR cache keying lands
-// with ticket 05. Dynamic keeps one tenant's cache from serving another's content.
+// Tenant is resolved per request from the host, which forces dynamic rendering; the page/nav reads
+// are cached and tag-revalidated at the data layer (see page-source + /api/revalidate).
 export const dynamic = 'force-dynamic';
 
 type Params = { slug?: string[] };
 
 function pathFromSlug(slug: string[] | undefined): string {
   return `/${(slug ?? []).join('/')}`;
-}
-
-/** First public (non-loopback) hostname, for canonical/OG URLs. */
-function publicOrigin(domains: string[]): string | undefined {
-  const domain = domains.find((d) => !/^(localhost|127\.0\.0\.1|\[::1\])(:|$)/.test(d));
-  return domain ? `https://${domain}` : undefined;
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
@@ -47,6 +42,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       type: 'website',
       ...(description ? { description } : {}),
       ...(canonical ? { url: canonical } : {}),
+    },
+    twitter: {
+      card: 'summary',
+      title,
+      ...(description ? { description } : {}),
     },
   };
 }
