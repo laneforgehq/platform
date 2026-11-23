@@ -11,6 +11,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
+    "@laneforge/blocks": "workspace:*",
     "@laneforge/core": "workspace:*",
     "@laneforge/types": "workspace:*",
     "@laneforge/ui": "workspace:*",
