@@ -8,3 +8,9 @@ export function pageTag(tenantId: string, path: string): string {
 export function navTag(tenantId: string): string {
   return `nav:${tenantId}`;
 }
+
+/** Tags the tenant's page-list (its set of paths), busted when any page is added/removed/renamed —
+ * so the sitemap picks up changes. */
+export function tenantPagesTag(tenantId: string): string {
+  return `pages:${tenantId}`;
+}

@@ -11,7 +11,7 @@ import 'server-only';
 
 import { unstable_cache } from 'next/cache';
 
-import { navTag, pageTag } from './cache-tags';
+import { navTag, pageTag, tenantPagesTag } from './cache-tags';
 import { getPool } from './db';
 import {
   toNavItems,
@@ -72,6 +72,22 @@ export function loadPage(tenantId: string, path: string): Promise<PageContent | 
 export function loadNavigation(tenantId: string): Promise<NavItem[]> {
   return unstable_cache(() => queryNavigation(tenantId), ['nav', tenantId], {
     tags: [navTag(tenantId)],
+    revalidate: CACHE_TTL_SECONDS,
+  })();
+}
+
+async function queryPagePaths(tenantId: string): Promise<string[]> {
+  const { rows } = await getPool().query<{ path: string }>(
+    'SELECT path FROM pages WHERE tenant_id = $1 ORDER BY path',
+    [tenantId],
+  );
+  return rows.map((row) => row.path);
+}
+
+/** Load the tenant's page paths for the sitemap (cached, tag `pages:<tenant>`). */
+export function loadPagePaths(tenantId: string): Promise<string[]> {
+  return unstable_cache(() => queryPagePaths(tenantId), ['paths', tenantId], {
+    tags: [tenantPagesTag(tenantId)],
     revalidate: CACHE_TTL_SECONDS,
   })();
 }

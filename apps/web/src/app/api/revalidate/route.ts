@@ -4,7 +4,7 @@
 import { revalidateTag } from 'next/cache';
 import { NextResponse, type NextRequest } from 'next/server';
 
-import { navTag, pageTag } from '@/lib/cache-tags';
+import { navTag, pageTag, tenantPagesTag } from '@/lib/cache-tags';
 import {
   REVALIDATE_HEADER,
   isRevalidateAuthorized,
@@ -27,8 +27,11 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   }
 
   const target = parsed.data;
-  const tag =
-    target.scope === 'page' ? pageTag(target.tenantId, target.path) : navTag(target.tenantId);
-  revalidateTag(tag);
-  return NextResponse.json({ ok: true, revalidated: tag });
+  // A page edit also busts the tenant's page-list tag so the sitemap reflects adds/removes/renames.
+  const tags =
+    target.scope === 'page'
+      ? [pageTag(target.tenantId, target.path), tenantPagesTag(target.tenantId)]
+      : [navTag(target.tenantId)];
+  for (const tag of tags) revalidateTag(tag);
+  return NextResponse.json({ ok: true, revalidated: tags });
 }
