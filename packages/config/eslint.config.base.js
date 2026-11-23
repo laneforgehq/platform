@@ -24,17 +24,23 @@ const BOUNDARY_ELEMENTS = [
 
 // Dependency direction (one-way): apps/cms compose everything; core holds domain
 // logic and imports no UI; ui/blocks see only shared types; types is a leaf.
+// Each element may always import its own type (intra-package imports), plus the
+// elements below it in the one-way direction.
 const BOUNDARY_RULES = [
+  // Frontend apps compose everything, including the Payload (cms) local API/types.
   {
-    from: ['app', 'cms'],
-    allow: ['types', 'core', 'adapters', 'ui', 'blocks', 'config', 'tenant'],
+    from: ['app'],
+    allow: ['app', 'cms', 'types', 'core', 'adapters', 'ui', 'blocks', 'config', 'tenant'],
   },
-  { from: ['core'], allow: ['types', 'adapters'] },
-  { from: ['adapters'], allow: ['types'] },
-  { from: ['ui'], allow: ['types'] },
-  { from: ['blocks'], allow: ['types', 'ui'] },
-  { from: ['tenant'], allow: ['types'] },
-  { from: ['types'], allow: [] },
+  // The Payload backend gets no frontend (no ui/blocks, no app) — backend has no UI (§5).
+  { from: ['cms'], allow: ['cms', 'types', 'core', 'adapters', 'config', 'tenant'] },
+  { from: ['core'], allow: ['core', 'types', 'adapters'] },
+  { from: ['adapters'], allow: ['adapters', 'types'] },
+  { from: ['ui'], allow: ['ui', 'types'] },
+  { from: ['blocks'], allow: ['blocks', 'types', 'ui'] },
+  { from: ['tenant'], allow: ['tenant', 'types'] },
+  { from: ['types'], allow: ['types'] },
+  { from: ['config'], allow: ['config'] },
 ];
 
 export default tseslint.config(
