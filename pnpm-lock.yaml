@@ -256,6 +256,9 @@ importers:
 
   cms/payload:
     dependencies:
+      '@laneforge/bluemango':
+        specifier: workspace:*
+        version: link:../../tenants/bluemango
       '@laneforge/types':
         specifier: workspace:*
         version: link:../../packages/types
@@ -398,7 +401,18 @@ importers:
         specifier: workspace:*
         version: link:../config
 
-  tenants/bluemango: {}
+  tenants/bluemango:
+    dependencies:
+      '@laneforge/types':
+        specifier: workspace:*
+        version: link:../../packages/types
+    devDependencies:
+      '@laneforge/blocks':
+        specifier: workspace:*
+        version: link:../../packages/blocks
+      '@laneforge/config':
+        specifier: workspace:*
+        version: link:../../packages/config
 
 packages:
 

@@ -1,5 +1,11 @@
-/**
- * @laneforge/bluemango — Phase 0 scaffold stub (ticket #2).
- * Real implementation lands in the package's own ticket.
- */
-export const BLUEMANGO_PACKAGE_NAME = '@laneforge/bluemango';
+// @laneforge/bluemango — the first tenant's content as typed config-as-code.
+export { bluemango } from './content';
+export { bluemangoTheme } from './theme';
+export type {
+  BluemangoTenant,
+  BluemangoTenantRecord,
+  BluemangoPage,
+  BluemangoBlock,
+  BluemangoNavigation,
+  BluemangoNavItem,
+} from './types';
