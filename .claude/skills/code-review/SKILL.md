@@ -59,6 +59,8 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 Issue both sub-agent calls together, in the foreground, and aggregate the reports they return.
 
+Spawn both sub-agents with the Agent tool's `subagent_type: code-reviewer` (the project agent in `.claude/agents/code-reviewer.md`). It is pinned to a standard model (Sonnet), so the review never inherits the session's most-capable model — reviewing a diff against supplied criteria does not need it.
+
 **Standards sub-agent prompt** should include:
 
 - The full diff command and commit list.
