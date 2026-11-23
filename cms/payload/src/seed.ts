@@ -1,7 +1,7 @@
 // Idempotent seed for the first tenant, so apps/web has something to render in local dev.
 // Run with: pnpm --filter @laneforge/payload exec payload run src/seed.ts
 // (A proper per-tenant seed spec lives in tenants/<slug> in a later phase.)
-import { getPayload } from 'payload';
+import { getPayload, type Where } from 'payload';
 
 import config from './payload.config';
 
@@ -44,5 +44,63 @@ if (existing.docs[0]) {
   await payload.create({ collection: 'tenants', data: tenant });
   payload.logger.info(`Created tenant '${tenant.slug}'`);
 }
+
+// A representative home page composed from the block registry vocabulary, stored as config.
+const homePage = {
+  tenantId: tenant.slug,
+  path: '/',
+  title: 'Home',
+  seo: {
+    metaTitle: `${tenant.name} — official site`,
+    metaDescription: `Welcome to ${tenant.name}.`,
+  },
+  blocks: [
+    { type: 'hero', props: { title: tenant.name, subtitle: `Welcome to ${tenant.name}.` } },
+    {
+      type: 'service-grid',
+      props: {
+        heading: 'What we offer',
+        items: [
+          { title: 'Booking', description: 'Reserve a slot online.' },
+          { title: 'Courses', description: 'Learn with guided programs.' },
+          { title: 'Blog', description: 'News and updates.' },
+        ],
+      },
+    },
+  ],
+};
+
+const navigation = {
+  tenantId: tenant.slug,
+  items: [
+    { label: 'Home', href: '/' },
+    { label: 'Services', href: '/services' },
+    { label: 'About', href: '/about' },
+    { label: 'Contact', href: '/contact' },
+  ],
+};
+
+async function upsert(
+  collection: 'pages' | 'navigation',
+  where: Where,
+  data: Record<string, unknown>,
+): Promise<void> {
+  const found = await payload.find({ collection, where, limit: 1 });
+  const doc = found.docs[0];
+  if (doc) {
+    await payload.update({ collection, id: doc.id, data });
+    payload.logger.info(`Updated ${collection} for '${tenant.slug}'`);
+  } else {
+    await payload.create({ collection, data });
+    payload.logger.info(`Created ${collection} for '${tenant.slug}'`);
+  }
+}
+
+await upsert(
+  'pages',
+  { and: [{ tenantId: { equals: tenant.slug } }, { path: { equals: homePage.path } }] },
+  homePage,
+);
+await upsert('navigation', { tenantId: { equals: tenant.slug } }, navigation);
 
 process.exit(0);
