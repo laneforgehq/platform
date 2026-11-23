@@ -29,6 +29,15 @@ describe('cssVarsFromTheme', () => {
     expect(vars['--spacing-md']).toBe('1rem');
     expect(vars['--radius-sm']).toBe('2px');
   });
+
+  it('sanitizes values so tenant content cannot break out of a <style> block', () => {
+    const malicious: ThemeTokens = {
+      ...baseTheme,
+      colors: { ...baseTheme.colors, primary: 'red;} </style><script>alert(1)</script>' },
+    };
+    const value = cssVarsFromTheme(malicious)['--color-primary'] ?? '';
+    expect(value).not.toMatch(/[<>{};]/);
+  });
 });
 
 describe('themeStyle', () => {

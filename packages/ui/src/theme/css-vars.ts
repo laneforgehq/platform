@@ -5,23 +5,32 @@ import type { ThemeTokens } from '@laneforge/types';
 import { cssVarName } from './var-names';
 
 /**
+ * Strip characters a token value must never contain, so tenant-controlled values can't break
+ * out of a `<style>` block or inject extra declarations/rules when `themeStyle` is rendered
+ * via dangerouslySetInnerHTML. Legitimate values (colours, rem sizes, font stacks) are untouched.
+ */
+function sanitizeCssValue(value: string): string {
+  return value.replace(/[<>{};\\]/g, '').trim();
+}
+
+/**
  * Flatten a theme into a map of CSS custom properties, e.g.
- * `{ '--color-primary': '#f60', '--spacing-md': '1rem' }`.
+ * `{ '--color-primary': '#f60', '--spacing-md': '1rem' }`. Values are sanitized.
  */
 export function cssVarsFromTheme(tokens: ThemeTokens): Record<string, string> {
   const vars: Record<string, string> = {};
 
   for (const [name, value] of Object.entries(tokens.colors)) {
-    vars[cssVarName.color(name)] = value;
+    vars[cssVarName.color(name)] = sanitizeCssValue(value);
   }
   for (const [name, value] of Object.entries(tokens.typography)) {
-    vars[cssVarName.typography(name)] = value;
+    vars[cssVarName.typography(name)] = sanitizeCssValue(value);
   }
   for (const [step, value] of Object.entries(tokens.spacing)) {
-    vars[cssVarName.spacing(step)] = value;
+    vars[cssVarName.spacing(step)] = sanitizeCssValue(value);
   }
   for (const [step, value] of Object.entries(tokens.radius)) {
-    vars[cssVarName.radius(step)] = value;
+    vars[cssVarName.radius(step)] = sanitizeCssValue(value);
   }
 
   return vars;
