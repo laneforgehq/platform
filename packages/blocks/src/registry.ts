@@ -7,6 +7,9 @@ import { richTextBlock } from './blocks/rich-text';
 import { serviceGridBlock } from './blocks/service-grid';
 import { faqBlock } from './blocks/faq';
 import { ctaBlock } from './blocks/cta';
+import { testimonialsBlock } from './blocks/testimonials';
+import { galleryBlock } from './blocks/gallery';
+import { formBlock } from './blocks/form';
 
 const definitions: AnyBlockDefinition[] = [
   heroBlock,
@@ -14,6 +17,9 @@ const definitions: AnyBlockDefinition[] = [
   serviceGridBlock,
   faqBlock,
   ctaBlock,
+  testimonialsBlock,
+  galleryBlock,
+  formBlock,
 ];
 
 export const blockRegistry: Record<string, AnyBlockDefinition> = Object.fromEntries(

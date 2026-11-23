@@ -1,5 +1,10 @@
-/**
- * @laneforge/adapters — Phase 0 scaffold stub (ticket #2).
- * Real implementation lands in the package's own ticket.
- */
+// @laneforge/adapters — ports (interfaces) for external systems plus their adapters.
 export const ADAPTERS_PACKAGE_NAME = '@laneforge/adapters';
+
+export {
+  createStubFormSubmissionPort,
+  type FormSubmission,
+  type FormSubmissionPort,
+  type FormSubmissionResult,
+  type StubFormSubmissionOptions,
+} from './form-submission';
