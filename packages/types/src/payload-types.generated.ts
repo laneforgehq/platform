@@ -199,7 +199,7 @@ export interface Tenant {
 export interface Page {
   id: number;
   /**
-   * Kebab-case tenant slug this page belongs to.
+   * Kebab-case tenant slug this record belongs to.
    */
   tenantId: string;
   /**
@@ -214,7 +214,7 @@ export interface Page {
   blocks?:
     | {
         /**
-         * Registry block type, e.g. hero, rich-text, service-grid, faq, cta.
+         * A block type from the @laneforge/blocks registry (e.g. hero). Validated at render time.
          */
         type: string;
         props?:
@@ -239,7 +239,7 @@ export interface Page {
 export interface Navigation {
   id: number;
   /**
-   * Kebab-case tenant slug this menu belongs to.
+   * Kebab-case tenant slug this record belongs to.
    */
   tenantId: string;
   items?:
