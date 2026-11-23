@@ -3,7 +3,9 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { themeStyle } from '@laneforge/ui';
 
+import { SiteNav } from '@/components/site-nav';
 import { getCurrentTenant } from '@/lib/current-tenant';
+import { loadNavigation } from '@/lib/page-source';
 
 const bodyStyle: CSSProperties = {
   margin: 0,
@@ -16,11 +18,15 @@ const bodyStyle: CSSProperties = {
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const tenant = await getCurrentTenant();
   const themeCss = tenant ? themeStyle(tenant.theme) : '';
+  const navItems = tenant ? await loadNavigation(tenant.tenantId) : [];
 
   return (
     <html lang="en">
       <head>{themeCss ? <style dangerouslySetInnerHTML={{ __html: themeCss }} /> : null}</head>
-      <body style={bodyStyle}>{children}</body>
+      <body style={bodyStyle}>
+        <SiteNav items={navItems} />
+        {children}
+      </body>
     </html>
   );
 }
