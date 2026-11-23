@@ -48,9 +48,9 @@ Tracked as native sub-issues of the Phase 1 epic. Dependency order:
   `apps/web`: resolve tenant + path → load the page from Payload (tenant-scoped) → render its ordered blocks via the registry → per-page SEO (title/description/canonical/OG) + per-block JSON-LD; render nav from `navigation`; unknown path → 404. Renders `force-dynamic` for now — ISR + per-tenant cache keying moves to ticket 05, since the tenant is resolved from the host and correct caching needs a host-scoped cache key (the same keying revalidation busts).
   **Acceptance:** visiting a seeded tenant path returns server-rendered HTML containing the composed blocks + JSON-LD (real HTML in view-source); unknown path 404s; changing a page's block list changes output.
 
-- **05 — On-demand revalidation + ISR** (blocked by: 04)
-  Enable ISR with per-tenant (host-keyed) caching on the renderer, then Payload `afterChange`/`afterDelete` hooks on `pages`/`navigation` → call a secured revalidate route in `apps/web` → affected tenant path(s) refresh with no deploy.
-  **Acceptance:** a seeded path is served from the ISR cache (not re-rendered every request) without cross-tenant bleed; editing a page in admin (or via API) revalidates and the next request returns the updated HTML, with no rebuild; the revalidate route rejects unauthorized calls.
+- **05 — On-demand revalidation + caching** (blocked by: 04)
+  Cache the renderer's tenant-scoped reads in Next's data cache, tagged per tenant (so no cross-tenant bleed). (Page-level static ISR isn't viable here: the tenant is resolved from the host, which forces dynamic rendering — so caching is at the data layer, keyed/tagged by tenant.) Then Payload `afterChange`/`afterDelete` hooks on `pages`/`navigation` → call a secured revalidate route in `apps/web` → bust the affected tenant's tag so content refreshes with no deploy.
+  **Acceptance:** a seeded path is served from the data cache (DB not re-queried every request) without cross-tenant bleed; editing a page in admin (or via API) revalidates and the next request returns the updated content, with no rebuild; the revalidate route rejects unauthorized calls.
 
 - **06 — bluemango tenant: theme, nav & pages** (blocked by: 04)
   `tenants/bluemango` + seed: the orange theme tokens, a navigation menu, and representative pages (home, services, about, FAQ, contact) composed from the block set, seeded for the bluemango tenant.

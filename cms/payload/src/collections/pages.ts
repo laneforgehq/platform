@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload';
 import { tenantContentAccess } from '../access';
 import { tenantIdField } from '../fields/tenant-id';
 import { validatePagePath } from '../fields/validators';
+import { pageRevalidateHooks } from '../hooks/revalidate';
 
 // A page is config (platform-architecture §4): a tenant-scoped path with SEO fields and an
 // ordered list of blocks (`{ type, props }`). `type` is the registry vocabulary from
@@ -12,6 +13,10 @@ export const Pages: CollectionConfig = {
   slug: 'pages',
   admin: { useAsTitle: 'title', defaultColumns: ['title', 'path', 'tenantId'] },
   access: tenantContentAccess,
+  hooks: {
+    afterChange: [pageRevalidateHooks.afterChange],
+    afterDelete: [pageRevalidateHooks.afterDelete],
+  },
   fields: [
     tenantIdField,
     {
