@@ -3,8 +3,9 @@
 INPUT=$(cat)
 COMMAND=$(echo "$INPUT" | jq -r '.tool_input.command')
 
+# Plain `git push` is allowed (automation pushes feature branches). Force-push and all
+# destructive/history-rewriting commands stay blocked.
 DANGEROUS_PATTERNS=(
-  "git push"
   "git reset --hard"
   "git clean -fd"
   "git clean -f"
@@ -12,6 +13,7 @@ DANGEROUS_PATTERNS=(
   "git checkout \."
   "git restore \."
   "push --force"
+  "push -f"
   "reset --hard"
 )
 
