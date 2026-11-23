@@ -3,23 +3,10 @@
 // must not depend on the CMS/DB layout (import boundaries §6). Server-only.
 import 'server-only';
 
-import { Pool } from 'pg';
-import { AppError } from '@laneforge/core';
 import type { TenantManifest } from '@laneforge/types';
 
+import { getPool } from './db';
 import { toManifest, type TenantRow } from './tenant-mapping';
-
-let pool: Pool | undefined;
-function getPool(): Pool {
-  if (!pool) {
-    const connectionString = process.env.DATABASE_URL;
-    if (!connectionString) {
-      throw new AppError('missing_database_url', 'DATABASE_URL is not set.', 500);
-    }
-    pool = new Pool({ connectionString });
-  }
-  return pool;
-}
 
 const SELECT_TENANTS = `
   SELECT t.slug, t.name, t.enabled_modules, t.theme, t.integrations,
