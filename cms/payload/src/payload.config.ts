@@ -9,6 +9,7 @@ import sharp from 'sharp';
 import { Customers } from './collections/customers';
 import { Navigation } from './collections/navigation';
 import { Pages } from './collections/pages';
+import { Roles } from './collections/roles';
 import { Tenants } from './collections/tenants';
 import { Users } from './collections/users';
 
@@ -20,7 +21,7 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Users, Customers, Tenants, Pages, Navigation],
+  collections: [Users, Customers, Roles, Tenants, Pages, Navigation],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   sharp,

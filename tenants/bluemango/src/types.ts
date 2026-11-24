@@ -33,9 +33,18 @@ export interface BluemangoTenantRecord {
   integrations: IntegrationsConfig;
 }
 
+/** A tenant role and the permission keys it grants (fields/menus/actions gate on these). */
+export interface BluemangoRole {
+  tenantId: string;
+  key: string;
+  name: string;
+  permissions: string[];
+}
+
 /** Everything the seed needs to materialise the bluemango tenant. */
 export interface BluemangoTenant {
   tenant: BluemangoTenantRecord;
   pages: BluemangoPage[];
   navigation: BluemangoNavigation;
+  roles: BluemangoRole[];
 }

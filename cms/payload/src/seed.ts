@@ -6,7 +6,7 @@ import { getPayload, type Where } from 'payload';
 
 import config from './payload.config';
 
-const { tenant, pages, navigation } = bluemango;
+const { tenant, pages, navigation, roles } = bluemango;
 
 const payload = await getPayload({ config });
 const existing = await payload.find({
@@ -24,7 +24,7 @@ if (existing.docs[0]) {
 }
 
 async function upsert(
-  collection: 'pages' | 'navigation',
+  collection: 'pages' | 'navigation' | 'roles',
   where: Where,
   data: Record<string, unknown>,
 ): Promise<void> {
@@ -47,6 +47,14 @@ for (const page of pages) {
   );
 }
 await upsert('navigation', { tenantId: { equals: tenant.slug } }, { ...navigation });
+
+for (const role of roles) {
+  await upsert(
+    'roles',
+    { and: [{ tenantId: { equals: tenant.slug } }, { key: { equals: role.key } }] },
+    { ...role },
+  );
+}
 
 // A demo customer so the app plane (apps/app) has someone to sign in as. (Roles/entitlements and
 // more demo customers land in Phase 2 tickets 03/05.)
