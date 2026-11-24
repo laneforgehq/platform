@@ -1,5 +1,5 @@
 import { bluemangoTheme } from './theme';
-import type { BluemangoNavigation, BluemangoPage, BluemangoTenant } from './types';
+import type { BluemangoNavigation, BluemangoPage, BluemangoRole, BluemangoTenant } from './types';
 
 const NAME = 'Blue Mango';
 const TENANT_ID = 'bluemango';
@@ -244,6 +244,19 @@ const navigation: BluemangoNavigation = {
   ],
 };
 
+// Two roles so the app plane can show role-driven gating: a `member` (default customer) and
+// `staff` (sees extra menus/fields/actions). Permission keys are what the dashboard's elements gate
+// on (ticket 05).
+const roles: BluemangoRole[] = [
+  { tenantId: TENANT_ID, key: 'member', name: 'Member', permissions: [] },
+  {
+    tenantId: TENANT_ID,
+    key: 'staff',
+    name: 'Staff',
+    permissions: ['menu:team', 'field:client-notes:view', 'clients:export'],
+  },
+];
+
 export const bluemango: BluemangoTenant = {
   tenant: {
     name: NAME,
@@ -255,4 +268,5 @@ export const bluemango: BluemangoTenant = {
   },
   pages,
   navigation,
+  roles,
 };

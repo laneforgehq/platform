@@ -8,4 +8,5 @@ export type {
   BluemangoBlock,
   BluemangoNavigation,
   BluemangoNavItem,
+  BluemangoRole,
 } from './types';

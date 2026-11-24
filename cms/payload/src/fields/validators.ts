@@ -26,3 +26,7 @@ export const validatePagePath = (value: unknown): true | string =>
 
 export const validateNavHref = (value: unknown): true | string =>
   isSafeHref(value) ? true : 'Must be an http(s), root-relative, fragment, mailto or tel link.';
+
+// Role keys are kebab-case identifiers, same shape as tenant slugs.
+export const validateRoleKey = (value: unknown): true | string =>
+  isTenantSlug(value) ? true : 'Must be a kebab-case role key (e.g. member, staff).';
