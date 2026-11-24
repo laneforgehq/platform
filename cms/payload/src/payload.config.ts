@@ -6,6 +6,7 @@ import { lexicalEditor } from '@payloadcms/richtext-lexical';
 import { buildConfig } from 'payload';
 import sharp from 'sharp';
 
+import { Customers } from './collections/customers';
 import { Navigation } from './collections/navigation';
 import { Pages } from './collections/pages';
 import { Tenants } from './collections/tenants';
@@ -19,7 +20,7 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Users, Tenants, Pages, Navigation],
+  collections: [Users, Customers, Tenants, Pages, Navigation],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   sharp,
