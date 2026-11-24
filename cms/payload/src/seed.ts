@@ -48,4 +48,30 @@ for (const page of pages) {
 }
 await upsert('navigation', { tenantId: { equals: tenant.slug } }, { ...navigation });
 
+// A demo customer so the app plane (apps/app) has someone to sign in as. (Roles/entitlements and
+// more demo customers land in Phase 2 tickets 03/05.)
+const demoCustomer = {
+  email: 'asha@bluemango.example',
+  password: 'demo-password-123',
+  name: 'Asha Member',
+  tenantId: tenant.slug,
+  role: 'member',
+};
+const foundCustomer = await payload.find({
+  collection: 'customers',
+  where: { email: { equals: demoCustomer.email } },
+  limit: 1,
+});
+if (foundCustomer.docs[0]) {
+  await payload.update({
+    collection: 'customers',
+    id: foundCustomer.docs[0].id,
+    data: demoCustomer,
+  });
+  payload.logger.info(`Updated customer '${demoCustomer.email}'`);
+} else {
+  await payload.create({ collection: 'customers', data: demoCustomer });
+  payload.logger.info(`Created customer '${demoCustomer.email}'`);
+}
+
 process.exit(0);
