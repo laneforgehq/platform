@@ -12,13 +12,15 @@ export const Roles: CollectionConfig = {
   slug: 'roles',
   admin: { useAsTitle: 'key', defaultColumns: ['key', 'name', 'tenantId'] },
   access: { read: adminOnly, create: adminOnly, update: adminOnly, delete: adminOnly },
+  // Role key is unique per tenant — declared here (not just in the migration) so the schema
+  // snapshot owns it and a later migrate:create can't drop it.
+  indexes: [{ unique: true, fields: ['tenantId', 'key'] }],
   fields: [
     tenantIdField,
     {
       name: 'key',
       type: 'text',
       required: true,
-      index: true,
       validate: validateRoleKey,
       admin: { description: 'Role key (kebab-case), e.g. member, staff. Unique per tenant.' },
     },

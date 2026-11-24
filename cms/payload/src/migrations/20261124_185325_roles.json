@@ -539,21 +539,6 @@
           "method": "btree",
           "with": {}
         },
-        "roles_key_idx": {
-          "name": "roles_key_idx",
-          "columns": [
-            {
-              "expression": "key",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
         "roles_updated_at_idx": {
           "name": "roles_updated_at_idx",
           "columns": [
@@ -580,6 +565,27 @@
             }
           ],
           "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "tenantId_key_idx": {
+          "name": "tenantId_key_idx",
+          "columns": [
+            {
+              "expression": "tenant_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "key",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
           "concurrently": false,
           "method": "btree",
           "with": {}
@@ -1945,6 +1951,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "361386ba-05d6-4b22-a1f7-84e328bc7e6f",
+  "id": "1b967d95-2b1b-493a-ac0a-e2f63247e707",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }
